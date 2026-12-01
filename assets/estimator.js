@@ -117,7 +117,7 @@
       try {
         fetch(R.leadEndpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }).catch(function () {});
       } catch (err) {}
-      thanks('<strong>Thanks ' + esc(first) + ', we have your details.</strong> A copy of this estimate is on its way to ' + esc(lead.email) + '. We will be in touch to talk through your project and your budget.');
+      thanks('<strong>Thanks ' + esc(first) + ', we have your details.</strong> A copy of this estimate is on its way to ' + esc(lead.email) + ' from <strong>sales@civicconstructions.co.uk</strong>. If you can&#39;t see it in a few minutes, please check your junk, spam or promotions folder. We will be in touch to talk through your project and your budget.');
     } else {
       var body = 'Cost Estimator request\n\nName: ' + lead.name + '\nPhone: ' + lead.phone + '\nEmail: ' + lead.email + '\nBudget: ' + (lead.budget || 'Not given') + '\n\n' + est.summary + '\nExtras: ' + (est.extras || 'None') + '\nLabour only: ' + est.labour_only;
       thanks('<strong>Thanks ' + esc(first) + '.</strong> To have Civic call you back about this estimate, <a href="mailto:' + R.leadEmail + '?subject=' + encodeURIComponent('Cost Estimator request from ' + lead.name) + '&amp;body=' + encodeURIComponent(body) + '">send us your details by email</a> or call free on 0800 274 0240.');
