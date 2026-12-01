@@ -187,3 +187,6 @@ All rates are in `assets/estimator-rates.js`: per-m² ranges, location factors, 
 - The phone number is now optional. The script must be updated so leads without a phone number aren't dropped (see `civic-estimator-leads.gs`).
 - The spam-trap field is now completely hidden.
 - The "per m² overall" figure is rounded to the nearest £50.
+
+## Changes in v38
+- The homepage top banner now has a copper **Get an instant estimate →** button linking to the Cost Estimator, above "Discuss your project", with "✓ Free ✓ About 60 seconds ✓ No obligation" underneath. On phones both buttons are full width, with the estimate button first.
