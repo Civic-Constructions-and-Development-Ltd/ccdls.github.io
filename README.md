@@ -173,3 +173,17 @@ All rates are in `assets/estimator-rates.js`: per-m² ranges, location factors, 
 - **Talk about your budget** now fills in the postcode, as well as the service and the estimate, on the enquiry form.
 - Postcode-to-area mapping is in `postcodes` in `assets/estimator-rates.js`, so new districts can be added or moved there.
 - Only the postcode district (e.g. "SL4"), never the full postcode, is sent with the `estimate_complete` analytics event.
+
+## Changes in v36
+- The Cost Estimator now asks for **name, phone, email** (and an optional rough budget) before showing the estimate, with a consent tick box. There's a hidden spam trap for bots.
+- Details and the estimate are sent to a Google Sheet through a Google Apps Script (`civic-estimator-leads.gs`, kept outside the website files). The script also emails info@ with each new lead and emails the customer a copy of their estimate.
+- Set the script's web app URL as `leadEndpoint` in `assets/estimator-rates.js`. Until it's set, the estimate still shows, with a link to email the details to Civic.
+- An `estimate_lead` event (project and range only, no personal details) goes to the dataLayer, ready to count as a Google Ads lead conversion.
+- The privacy page explains how estimator details are stored and used.
+
+## Changes in v37
+- Estimator rates lowered to Civic's own pricing, set by the director: single-storey extensions in Windsor and the surrounding area are now £1,800–£2,900/m² ex VAT across the three finish levels. Every other project type was reduced by the same proportion (about 23%). The location factors still adjust prices for each area. The wording now says these are Civic's own typical rates, checked against local market data.
+- "Include design, engineer, planning & Building Regs" and "Show prices including VAT" are now unticked by default.
+- The phone number is now optional. The script must be updated so leads without a phone number aren't dropped (see `civic-estimator-leads.gs`).
+- The spam-trap field is now completely hidden.
+- The "per m² overall" figure is rounded to the nearest £50.

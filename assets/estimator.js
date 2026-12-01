@@ -80,12 +80,12 @@
     out.innerHTML =
       '<p class="eyebrow">Your rough estimate</p>' +
       '<p class="estimate-range">' + gbp(lo) + ' <span>to</span> ' + gbp(hi) + '</p>' +
-      '<p class="estimate-sub">' + (vatOn ? 'Including VAT' : (p.vat ? 'Excluding VAT' : 'No VAT (new build, usually zero-rated)')) + ' · about ' + gbp(round(total[0] / m2)) + '–' + gbp(round(total[1] / m2)) + ' per m² overall · typically ' + p.weeks[0] + '–' + p.weeks[1] + ' weeks on site</p>' +
+      '<p class="estimate-sub">' + (vatOn ? 'Including VAT' : (p.vat ? 'Excluding VAT' : 'No VAT (new build, usually zero-rated)')) + ' · about ' + gbp(Math.round(total[0] / m2 / 50) * 50) + '–' + gbp(Math.round(total[1] / m2 / 50) * 50) + ' per m² overall · typically ' + p.weeks[0] + '–' + p.weeks[1] + ' weeks on site</p>' +
       '<p class="estimate-area">Local rates used for <strong>' + loc.district + '</strong>: ' + loc.region.label + '</p>' +
       (p.note ? '<p class="estimate-spec-note"><strong>Please note:</strong> ' + p.note + '</p>' : '') +
       '<table class="estimate-table"><tbody>' + rows + '</tbody></table>' +
       '<p class="estimate-note">We also recommend keeping a contingency of about <strong>' + gbp(cont) + '</strong> (10%) for surprises found once work starts.</p>' +
-      '<p class="estimate-note">How this is worked out: we use local 2026 building costs for Windsor, Maidenhead, Slough, Reading and the rest of Berkshire (including Checkatrade&#39;s Berkshire price data and local trade cost surveys), checked against national guides from Checkatrade, the HomeOwners Alliance and MyBuilder, adjusted for your area, size, finish and extras (' + R.updated + '). It is a market average, not Civic&#39;s price for your project. We take pride in offering highly competitive prices, and once we have looked at your plans together the price could well come down.</p>' +
+      '<p class="estimate-note">How this is worked out: we use Civic&#39;s own typical rates for ' + R.basis + ' and the surrounding area, set by our director and checked against local 2026 building cost data for Berkshire and West London, then adjusted for your postcode, size, finish and extras (' + R.updated + '). Our rates are usually below the local market average. Your actual price depends on your design, site and choices, so we confirm it after a free site visit.</p>' +
       '<div class="afford-box"><p class="afford-title">Over your budget? We can usually find a way.</p><ul>' +
       '<li><strong>Labour only:</strong> you buy the materials and we do the building work.</li>' +
       '<li><strong>Build in stages:</strong> we split the project into phases you can pay for one at a time.</li>' +
@@ -94,6 +94,10 @@
       '</ul><p>Tell us your budget and we will show you what is possible.</p></div>' +
       '<div class="estimate-actions"><a class="button button-dark" href="../contact-us/index.html?service=' + p.service + '&amp;postcode=' + encodeURIComponent(loc.postcode) + '&amp;details=' + encodeURIComponent('Cost Estimator: ' + summary) + '">Talk about your budget ↗</a>' +
       '<a class="call-cta" href="tel:+448002740240" aria-label="Call free on 0800 274 0240"><svg class="call-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span class="call-text"><span class="call-label">Freephone</span><span class="call-number">0800 274 0240</span></span></a></div>';
+    var extrasList = []; form.querySelectorAll('input[name="extra"]:checked').forEach(function (c) { extrasList.push(R.extras[c.value].label); });
+    window.civicLastEstimate = { project: p.label, size_m2: m2, finish: spec, postcode: loc.postcode, rate_area: loc.region.label,
+      extras: extrasList.join(', '), labour_only: labourOnly ? 'Yes' : 'No', includes_vat: vatOn ? 'Yes' : 'No',
+      low: lo, high: hi, range: gbp(lo) + ' – ' + gbp(hi), summary: summary };
     out.hidden = false;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'estimate_complete', project_type: key, finish: spec, size_m2: m2, estimate_low: lo, estimate_high: hi, postcode_district: loc.district, rate_area: loc.key });
@@ -101,6 +105,31 @@
   }
   pSel.addEventListener('change', syncProject);
   form.elements.size.addEventListener('input', function () { form.elements.size.dataset.touched = '1'; });
-  form.addEventListener('submit', function (e) { e.preventDefault(); if (!form.reportValidity()) return; var r = calc(); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  function thanks(html) { var d = document.createElement('div'); d.className = 'lead-thanks'; d.setAttribute('role', 'status'); d.innerHTML = html; out.insertBefore(d, out.firstChild); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function sendLead(est) {
+    var first = form.elements.name.value.trim().split(/\s+/)[0];
+    var lead = { name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(), email: form.elements.email.value.trim(),
+      budget: form.elements.budget.value, consent: 'Yes', page: location.href.split('?')[0] };
+    Object.keys(est).forEach(function (k) { lead[k] = est[k]; });
+    window.dataLayer.push({ event: 'estimate_lead', project_type: pSel.value, estimate_low: est.low, estimate_high: est.high });
+    if (R.leadEndpoint) {
+      try {
+        fetch(R.leadEndpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }).catch(function () {});
+      } catch (err) {}
+      thanks('<strong>Thanks ' + esc(first) + ', we have your details.</strong> A copy of this estimate is on its way to ' + esc(lead.email) + '. We will be in touch to talk through your project and your budget.');
+    } else {
+      var body = 'Cost Estimator request\n\nName: ' + lead.name + '\nPhone: ' + lead.phone + '\nEmail: ' + lead.email + '\nBudget: ' + (lead.budget || 'Not given') + '\n\n' + est.summary + '\nExtras: ' + (est.extras || 'None') + '\nLabour only: ' + est.labour_only;
+      thanks('<strong>Thanks ' + esc(first) + '.</strong> To have Civic call you back about this estimate, <a href="mailto:' + R.leadEmail + '?subject=' + encodeURIComponent('Cost Estimator request from ' + lead.name) + '&amp;body=' + encodeURIComponent(body) + '">send us your details by email</a> or call free on 0800 274 0240.');
+    }
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (form.elements.website.value) return;           // spam bot
+    var r = calc(); if (!r) return;
+    sendLead(window.civicLastEstimate);
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   syncProject();
 })();

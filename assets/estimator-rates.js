@@ -1,5 +1,8 @@
 /* =====================================================================
-   CIVIC COST ESTIMATOR – RATES (local to Civic's area)
+   CIVIC COST ESTIMATOR – RATES (Civic's own typical rates)
+   Dec 2026: set from the director's own pricing. Single-storey extensions in
+   Windsor about £1,800–£2,900/m² ex VAT. Other project types reduced by the same
+   proportion (about 23%) from the local market benchmarks listed below.
    Edit the numbers in this file to match Civic's own pricing.
    All prices are in £, EXCLUDING VAT. The base rates are set for
    Windsor & Maidenhead. The regions below scale them for other areas.
@@ -19,42 +22,42 @@ window.CIVIC_RATES = {
   projects: {
     'single-extension': {
       label: 'Single-storey extension', service: 'extensions', vat: true, weeks: [10, 16],
-      perM2: { standard: [2200, 2700], mid: [2700, 3250], premium: [3250, 3900] },
+      perM2: { standard: [1800, 2150], mid: [2150, 2550], premium: [2550, 2900] },
       sizeHint: 'Typical rear extension: 15–40 m²', defaultSize: 25, minSize: 6, maxSize: 120
     },
     'double-extension': {
       label: 'Two-storey extension', service: 'extensions', vat: true, weeks: [14, 22],
-      perM2: { standard: [1900, 2300], mid: [2300, 2700], premium: [2700, 3400] },
+      perM2: { standard: [1450, 1750], mid: [1750, 2100], premium: [2100, 2600] },
       sizeHint: 'Total new floor area across both floors: 30–80 m²', defaultSize: 40, minSize: 12, maxSize: 200
     },
     'loft-velux': {
       label: 'Loft conversion – Velux / rooflight', service: 'loft-conversions', vat: true, weeks: [5, 8],
-      perM2: { standard: [900, 1250], mid: [1100, 1500], premium: [1400, 1900] },
+      perM2: { standard: [700, 950], mid: [850, 1150], premium: [1100, 1450] },
       sizeHint: 'Typical loft floor area: 20–35 m²', defaultSize: 25, minSize: 10, maxSize: 70
     },
     'loft-dormer': {
       label: 'Loft conversion – rear dormer', service: 'loft-conversions', vat: true, weeks: [8, 12],
-      perM2: { standard: [1450, 1750], mid: [1650, 2000], premium: [1950, 2500] },
+      perM2: { standard: [1100, 1350], mid: [1250, 1550], premium: [1500, 1900] },
       sizeHint: 'Typical new floor area: 25–40 m²', defaultSize: 30, minSize: 12, maxSize: 70
     },
     'loft-hip': {
       label: 'Loft conversion – hip-to-gable', service: 'loft-conversions', vat: true, weeks: [9, 13],
-      perM2: { standard: [1600, 2100], mid: [1900, 2400], premium: [2200, 2800] },
+      perM2: { standard: [1250, 1600], mid: [1450, 1850], premium: [1700, 2150] },
       sizeHint: 'Typical new floor area: 25–45 m²', defaultSize: 32, minSize: 15, maxSize: 75
     },
     'loft-mansard': {
       label: 'Loft conversion – mansard', service: 'loft-conversions', vat: true, weeks: [10, 14],
-      perM2: { standard: [1900, 2500], mid: [2300, 2900], premium: [2700, 3400] },
+      perM2: { standard: [1450, 1900], mid: [1750, 2250], premium: [2100, 2600] },
       sizeHint: 'Typical new floor area: 25–45 m²', defaultSize: 32, minSize: 15, maxSize: 80
     },
     'garage': {
       label: 'Garage conversion', service: 'extensions', vat: true, weeks: [3, 6],
-      perM2: { standard: [750, 1100], mid: [1000, 1450], premium: [1350, 1900] },
+      perM2: { standard: [600, 850], mid: [750, 1100], premium: [1050, 1450] },
       sizeHint: 'Single garage ≈ 16 m², double ≈ 32 m²', defaultSize: 16, minSize: 8, maxSize: 50
     },
     'new-build': {
       label: 'New-build house', service: 'new-builds', vat: false, weeks: [40, 60],
-      perM2: { standard: [2200, 2700], mid: [2700, 3300], premium: [3300, 4500] },
+      perM2: { standard: [1700, 2100], mid: [2100, 2550], premium: [2550, 3450] },
       sizeHint: '3-bed ≈ 100–130 m², 4-bed ≈ 140–200 m², 5-bed ≈ 200–260 m²', defaultSize: 160, minSize: 60, maxSize: 600,
       note: 'New-build prices depend heavily on the specification: the design, materials, glazing, heating and energy systems, kitchens and bathrooms, landscaping, ground conditions and connecting services can all move the price a long way. A simple, efficient design can come in well below this range, and a high-end bespoke home above it. Land costs are not included.'
     }
