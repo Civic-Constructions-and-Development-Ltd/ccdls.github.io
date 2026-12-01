@@ -110,6 +110,11 @@ window.CIVIC_RATES = {
   },
   /* Design, structural engineer, planning, Building Regs, party wall (share of build cost) */
   fees: { default: [0.08, 0.12], 'new-build': [0.10, 0.15] },
+  /* Where estimate requests are sent: the Google Apps Script web app URL
+     (ends in /exec). Leave empty and the estimate still shows, with a button
+     to email the details to Civic instead. */
+  leadEndpoint: 'https://script.google.com/macros/s/AKfycbyrXTG3Sbp30ElFZbkd6GBwVikVRNOeDiDrlR9uZhptw10jjtzzxcGH1nE94D_no70X/exec',
+  leadEmail: 'info@civicconstructions.co.uk',
   contingency: 0.10,
   /* Labour-only option (customer supplies materials): share of the building-work
      cost that is labour. Adjust to Civic's own figures. */

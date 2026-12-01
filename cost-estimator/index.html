@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#172d28">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/site.css?v=34">
+  <link rel="stylesheet" href="../assets/site.css?v=36">
   
 </head>
 <body>
@@ -83,8 +83,19 @@
   <label class="extra-check"><input type="checkbox" name="fees" checked> Include design, structural engineer, planning and Building Regulations</label>
   <label class="extra-check"><input type="checkbox" name="vat" checked> Show prices including VAT</label>
   <p class="form-note" id="vat-note"></p>
-  <button class="button button-dark" type="submit">See my rough estimate</button>
-  <p class="form-note">Just an estimate, with no obligation. We will work with you to fit your budget.</p>
+  <fieldset class="lead-step"><legend>7. Where should we send your estimate?</legend>
+    <p class="form-note lead-intro">Enter your details to see your estimate. We'll email you a copy, and one of our team can talk you through options to fit your budget. No obligation.</p>
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <div class="field-row">
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9 +()\-]{10,20}" required placeholder="e.g. 07700 900123"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    </div>
+    <label>Rough budget <span>(optional)</span><select name="budget"><option value="">Prefer not to say</option><option>Under £25,000</option><option>£25,000–£50,000</option><option>£50,000–£100,000</option><option>£100,000–£250,000</option><option>£250,000+</option></select></label>
+    <label class="hp-field" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="extra-check"><input type="checkbox" name="consent" required><span>I agree to Civic contacting me by phone or email about this project. See our <a href="../privacy/index.html">privacy policy</a>.</span></label>
+  </fieldset>
+  <button class="button button-dark" type="submit">See my estimate</button>
+  <p class="form-note">Free, with no obligation. We will work with you to fit your budget.</p>
 <div class="est-method"><p><strong>Where do these figures come from?</strong> The estimator uses local 2026 building costs for Windsor, Maidenhead, Slough, Reading and the rest of Berkshire (including Checkatrade's Berkshire price data and local trade cost surveys), checked against national guides from Checkatrade, the HomeOwners Alliance and MyBuilder, adjusted for your postcode, project size, finish level and site. They show what similar projects typically cost across the market, not the exact price of your project. Civic's own quote is based on your plans after a free site visit, and we work hard to keep it competitive.</p></div>
 </form>
 <div id="estimate-result" class="estimate-result" aria-live="polite" hidden></div>
@@ -95,7 +106,7 @@
       <nav aria-label="Footer navigation"><a href="../services.html">Services</a><a href="../our-projects/index.html">Our work</a><a href="../contact-us/index.html">Contact</a><a href="../privacy/index.html">Privacy &amp; cookies</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
     </div></footer>
 <script src="../assets/consent.js?v=29" defer></script>
-<script src="../assets/estimator-rates.js?v=35" defer></script>
-<script src="../assets/estimator.js?v=35b" defer></script>
+<script src="../assets/estimator-rates.js?v=36b" defer></script>
+<script src="../assets/estimator.js?v=36" defer></script>
 </body>
 </html>
