@@ -1,4 +1,4 @@
-/* Civic cost estimator – parametric model using the rates in estimator-rates.js */
+/* Civic Cost Estimator – parametric model using the rates in estimator-rates.js */
 (function () {
   var R = window.CIVIC_RATES; if (!R) return;
   var form = document.getElementById('estimator'); if (!form) return;
@@ -92,7 +92,7 @@
       '<li><strong>Design to your budget:</strong> our in-house design team shapes the plans around what you want to spend.</li>' +
       '<li><strong>Smart material choices:</strong> we suggest finishes that look great without the premium price.</li>' +
       '</ul><p>Tell us your budget and we will show you what is possible.</p></div>' +
-      '<div class="estimate-actions"><a class="button button-dark" href="../contact-us/index.html?service=' + p.service + '&amp;postcode=' + encodeURIComponent(loc.postcode) + '&amp;details=' + encodeURIComponent('Cost estimator: ' + summary) + '">Talk about your budget ↗</a>' +
+      '<div class="estimate-actions"><a class="button button-dark" href="../contact-us/index.html?service=' + p.service + '&amp;postcode=' + encodeURIComponent(loc.postcode) + '&amp;details=' + encodeURIComponent('Cost Estimator: ' + summary) + '">Talk about your budget ↗</a>' +
       '<a class="call-cta" href="tel:+448002740240" aria-label="Call free on 0800 274 0240"><svg class="call-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span class="call-text"><span class="call-label">Freephone</span><span class="call-number">0800 274 0240</span></span></a></div>';
     out.hidden = false;
     window.dataLayer = window.dataLayer || [];
