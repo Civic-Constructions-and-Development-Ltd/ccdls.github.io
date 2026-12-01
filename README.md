@@ -125,3 +125,51 @@ GitHub's "Upload files" page accepts at most 100 files at once and drops the res
 - New **Privacy & cookies** page at `privacy/`, covering enquiries, reviews, the cookies used (Google Ads, Google Analytics, Microsoft Clarity) and visitors' rights. It's linked from every footer and from the cookie banner.
 - "Privacy & cookies" and "Cookie settings" are now in the footer menu next to Services, Our work and Contact, on every page.
 - In the Clarity dashboard, go to Settings → Consent and turn on Consent mode, so Clarity waits for the site's consent signal.
+
+## Changes in v30
+- New **Cost estimator** page at `cost-estimator/`, with a link in the main menu on every page and a "How much will my project cost?" prompt on the homepage (above the reviews).
+- Covers single-storey and two-storey extensions, loft conversions (Velux, dormer, hip-to-gable, mansard), garage conversions and new-build houses.
+- The visitor enters project type, size, finish level (standard / mid-range / premium), location, site access, period or conservation property, and extras (kitchen, bathroom, glazing, rooflights, steels, underfloor heating, staircase). Design fees and VAT can be included or left out.
+- How it works: the rate per m² for the project and finish level is adjusted for location, project size (small jobs cost more per m²), access and property type. Extras, professional fees and VAT are then added, and the result is shown as a rounded low–high range with a breakdown, a 10% contingency suggestion and a typical build time. New builds are shown without VAT, because they're usually zero-rated.
+- **Get an exact quote** opens the enquiry form with the service selected and the estimate already in the project details.
+- Each completed estimate sends an `estimate_complete` event (project type, finish, size and range) to the dataLayer, ready for Tag Manager or Google Analytics.
+
+### Adjusting the prices
+All rates are in `assets/estimator-rates.js`: per-m² ranges, location factors, extras and fees. Change the numbers to match Civic's own pricing, then upload that one file. The starting figures are based on published 2026 UK market data for the South East and London.
+
+## Changes in v31
+- The cost estimator's wording now reassures visitors: it says throughout that this is a rough estimate, and highlights great value for quality work.
+- Three value points above the form: great value with quality work, flexible ways to pay (labour only or staged builds), and design to your budget with the in-house design team.
+- The result now includes an "Over your budget? We can usually find a way" box: labour only, build in stages, design to your budget, and smart material choices. The button now reads "Talk about your budget".
+- New **labour-only** option (the customer supplies the materials). It uses `labourShare` in `assets/estimator-rates.js`, set to 40–55% of the building-work cost. Adjust it to Civic's own figures.
+- The homepage estimator prompt mentions the same affordability options.
+
+## Changes in v32
+- The estimator explains where its figures come from: average market prices from published 2026 UK building cost guides (including Checkatrade, the HomeOwners Alliance and MyBuilder) and regional data for London and the South East. It makes clear this is a market average, not Civic's exact price. This appears in a "Where do these figures come from?" note under the form and in every result.
+- Competitive-pricing message ("We take pride in offering highly competitive prices") on the estimator page and in each result.
+- The homepage estimator prompt now explains the figures are market averages, and has three ticks: highly competitive prices for quality work, labour-only and staged-build options, and in-house design planned around your budget.
+
+## Changes in v33
+- The estimator now uses **local rates**. The base rates are calibrated to Windsor & Maidenhead using local 2026 data: single-storey extensions in Windsor at about £2,195–£3,905/m², Windsor loft conversions at about £36.6k–£91.5k, Checkatrade's Berkshire averages (loft about £35.9k, garage conversion about £11.3k), and South East new-build data. All sources are listed at the top of `assets/estimator-rates.js`.
+- The location question now offers local areas: Windsor/Maidenhead/Ascot/Eton/Datchet, Slough/Langley/Burnham, Reading/Bracknell/Wokingham/Newbury, Marlow/Beaconsfield/Egham/Staines/Virginia Water, West London, central London, and elsewhere in the South East. Each has its own rate factor.
+- Every result shows "Local rates used: [area]", and the "Where do these figures come from?" note explains the local sources.
+- Garage conversion rates were lowered to match Berkshire prices.
+- The homepage estimator prompt says it uses local 2026 building costs for Windsor, Slough, Reading and the surrounding area.
+
+## Changes in v34
+- Dormer loft rates raised at the lower end: 30 m² mid-range in Windsor is now about £51k–£62k (was £47k–£61k), before VAT and fees.
+- Garage conversion rates raised about 10%: 16 m² standard in Windsor is now about £13k–£19k (was £11.5k–£17.5k).
+- New-build estimates now show a "Please note" box: the price depends heavily on specification (design, materials, glazing, heating and energy systems, kitchens and bathrooms, landscaping, ground conditions, services), a simple design can come in well below the range and a bespoke one above it, and land isn't included. The text is the `note` field for new-build in `assets/estimator-rates.js`.
+
+## Changes in v35
+- The estimator now asks for the **property postcode** instead of a location list. It reads the postcode district (e.g. SL4, W5, TW9, HA6) and applies the right local rate automatically, showing "Local rate: …" under the box as the visitor types:
+  - SL4, SL5, SL6 → Windsor, Maidenhead and Ascot rate
+  - SL0–SL3 → Slough rate · RG → Reading, Bracknell and Wokingham rate
+  - SL7–SL9, HP9–10, TW18–20, GU25, KT16 → Marlow, Egham and Staines rate
+  - W3–W7, W12–W14, SW13–15, NW10, TW, UB, HA, KT1–3 → West London rate
+  - Other London postcodes → central London rate · outer London postcodes (EN, IG, RM, DA, BR, CR, SM, KT) → outer London rate
+  - Other South East postcodes → wider South East rate · anywhere else → "Outside our usual area"
+- The result shows "Local rates used for [district]: [area]".
+- **Talk about your budget** now fills in the postcode, as well as the service and the estimate, on the enquiry form.
+- Postcode-to-area mapping is in `postcodes` in `assets/estimator-rates.js`, so new districts can be added or moved there.
+- Only the postcode district (e.g. "SL4"), never the full postcode, is sent with the `estimate_complete` analytics event.

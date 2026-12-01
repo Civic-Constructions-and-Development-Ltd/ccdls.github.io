@@ -266,3 +266,52 @@ form textarea { resize: vertical; }
 .policy-table th{background:var(--sage)}
 .footer-inner nav{flex-wrap:wrap;row-gap:10px}
 .footer-inner nav a{white-space:nowrap}
+/* v30 cost estimator */
+.est-intro{color:var(--muted);max-width:62ch;margin:14px 0 26px}
+.estimator-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,44px);align-items:start}
+.estimator-page fieldset{border:0;padding:0;margin:4px 0 14px}
+.estimator-page legend{font-size:.87rem;font-weight:690;margin-bottom:6px}
+.est-hint{margin:-8px 0 14px}
+.spec-choice{display:grid;gap:8px}
+.spec-choice label{display:grid !important;grid-template-columns:auto 1fr;column-gap:10px;align-items:start;border:1px solid var(--line);padding:10px 12px;margin:0 !important;cursor:pointer;background:var(--paper)}
+.spec-choice label input{width:auto !important;min-height:0 !important;margin-top:4px !important;grid-row:span 2}
+.spec-choice label span{grid-column:2;color:var(--muted);font-weight:400;font-size:.85rem}
+.spec-choice label:has(input:checked){border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.extra-check{display:flex !important;gap:9px;align-items:flex-start;font-weight:400 !important;margin-bottom:8px !important}
+.extra-check input{width:auto !important;min-height:0 !important;margin-top:4px !important}
+.estimate-result{position:sticky;top:20px;background:var(--forest);color:#fff;padding:clamp(20px,3vw,32px)}
+.estimate-result .eyebrow{color:var(--light-copper)}
+.estimate-range{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;margin:6px 0 8px;color:#fff}
+.estimate-range span{font-size:.5em;opacity:.75}
+.estimate-sub{color:var(--light-text);font-size:.9rem;margin-bottom:16px}
+.estimate-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:14px}
+.estimate-table td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);vertical-align:top}
+.estimate-table td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.estimate-note{color:var(--light-text);font-size:.84rem;margin-bottom:10px}
+.estimate-note strong{color:#fff}
+.estimate-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.estimate-result .button-dark{background:var(--light-copper);color:var(--forest);border-color:var(--light-copper)}
+.est-band{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--sage);padding:clamp(24px,4vw,44px) !important}
+.est-band p:not(.eyebrow){color:var(--muted);max-width:60ch;margin-top:8px}
+@media(max-width:900px){.estimator-grid{grid-template-columns:1fr}.estimate-result{position:static}.est-band{grid-template-columns:1fr}.extras-grid{grid-template-columns:1fr}}
+/* v31 estimator reassurance */
+.value-points{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.value-points li{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--copper);padding:14px 16px;color:var(--muted);font-size:.9rem}
+.value-points strong{display:block;color:var(--forest);font-size:1rem;margin-bottom:4px}
+.afford-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);padding:16px 18px;margin:14px 0 6px;font-size:.88rem;color:var(--light-text)}
+.afford-box ul{margin:8px 0 10px;padding-left:18px}
+.afford-box li{margin-bottom:6px}
+.afford-box strong{color:#fff}
+.afford-title{color:var(--light-copper) !important;font-weight:750;font-size:1rem;margin:0}
+@media(max-width:900px){.value-points{grid-template-columns:1fr}}
+/* v32 */
+.est-method{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.est-method strong{color:var(--forest)}
+.est-band-points{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.est-band-points li{font-weight:700;color:var(--forest);font-size:.92rem}
+.est-band-points li::before{content:"✓";color:var(--copper);margin-right:7px}
+.estimate-area{font-size:.85rem;color:var(--light-text);margin:-8px 0 14px}
+.estimate-area strong{color:#fff}
+.estimate-spec-note{background:rgba(240,170,120,.14);border-left:3px solid var(--light-copper);padding:10px 12px;font-size:.86rem;color:var(--light-text);margin:0 0 14px}
+.estimate-spec-note strong{color:#fff}

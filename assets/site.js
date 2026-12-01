@@ -42,6 +42,10 @@ function updateBrief() {
 }
 
 const requested = new URLSearchParams(location.search).get('service');
+const prefill = new URLSearchParams(location.search).get('details');
+if (prefill && details && !details.value) details.value = prefill.slice(0, 1200);
+const prefillPc = new URLSearchParams(location.search).get('postcode');
+if (prefillPc && form.elements.namedItem('postcode') && !form.elements.namedItem('postcode').value) form.elements.namedItem('postcode').value = prefillPc.slice(0, 12);
 if ([...projectType.options].some(option => option.value === requested)) projectType.value = requested;
 form.hidden = false;
 updateBrief();
