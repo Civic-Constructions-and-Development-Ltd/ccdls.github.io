@@ -315,3 +315,17 @@ form textarea { resize: vertical; }
 .estimate-area strong{color:#fff}
 .estimate-spec-note{background:rgba(240,170,120,.14);border-left:3px solid var(--light-copper);padding:10px 12px;font-size:.86rem;color:var(--light-text);margin:0 0 14px}
 .estimate-spec-note strong{color:#fff}
+/* v36 estimator lead step */
+.lead-step{border-top:1px solid var(--line) !important;padding-top:16px !important;margin-top:8px !important}
+.lead-intro{margin:0 0 12px}
+.hp-field{position:absolute !important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-thanks{background:rgba(255,255,255,.1);border-left:3px solid var(--light-copper);padding:12px 14px;margin-bottom:16px;font-size:.92rem;color:#fff}
+.lead-thanks a{color:#fff;text-decoration:underline}
+/* v39 rotating top-bar messages */
+.topbar-rotator{grid-column:2;display:grid;align-items:center;justify-items:center;position:relative;padding-right:22px}
+.topbar-rotator .quote-message{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.topbar-rotator .quote-message.is-active{opacity:1;visibility:visible}
+.rotator-pause{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--light-text);opacity:.55;font-size:.62rem;cursor:pointer;padding:4px;line-height:1}
+.rotator-pause:hover,.rotator-pause:focus-visible{opacity:1}
+@media (prefers-reduced-motion: reduce){.topbar-rotator .quote-message{transition:none}}
+@media (max-width:960px){.topbar-rotator{width:100%}}

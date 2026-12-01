@@ -190,3 +190,9 @@ All rates are in `assets/estimator-rates.js`: per-m² ranges, location factors, 
 
 ## Changes in v38
 - The homepage top banner now has a copper **Get an instant estimate →** button linking to the Cost Estimator, above "Discuss your project", with "✓ Free ✓ About 60 seconds ✓ No obligation" underneath. On phones both buttons are full width, with the estimate button first.
+
+## Changes in v39
+- The top bar on every page (except the Cost Estimator page) now fades between two messages every 6 seconds:
+  1. "Planning a build or renovation? From a single room to a whole property. Get a free quote ↗" (enquiry form)
+  2. "How much will your project cost? Get a free instant estimate in 60 seconds →" (Cost Estimator)
+- Rotation pauses while the mouse is over it or it has keyboard focus. A small ❚❚ button pauses and restarts it, and it stays still for visitors whose device is set to reduce motion. The code is in `assets/topbar.js`.
