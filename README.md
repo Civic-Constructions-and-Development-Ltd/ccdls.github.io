@@ -119,3 +119,9 @@ GitHub's "Upload files" page accepts at most 100 files at once and drops the res
 - Every tap on the 0800 number sends the Google Ads **Click to call** conversion (send_to AW-18594508387/tYEwCJuMmsAdEOPcxqJF, value £1). The phone then dials as soon as Google confirms, or after 0.7 seconds at most, so calls still work when Google is blocked.
 - The `phone_call_click` event is still sent to Tag Manager.
 - **Don't** also create a Google Ads conversion tag for this call in Tag Manager, or every call will be counted twice.
+
+## Changes in v29
+- Microsoft Clarity (project zlzgsef1kb) added to every page: heatmaps and session recordings of how visitors use the site. It uses Clarity's Consent API v2: Clarity runs without cookies until the visitor taps Accept, and the cookie banner updates it when they accept or reject.
+- New **Privacy & cookies** page at `privacy/`, covering enquiries, reviews, the cookies used (Google Ads, Google Analytics, Microsoft Clarity) and visitors' rights. It's linked from every footer and from the cookie banner.
+- "Privacy & cookies" and "Cookie settings" are now in the footer menu next to Services, Our work and Contact, on every page.
+- In the Clarity dashboard, go to Settings → Consent and turn on Consent mode, so Clarity waits for the site's consent signal.
